@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>纳指科技 159509 · 复利提款推演与状态机驾驶舱 v2.0</title>
+  <title>纳指科技 159509 · 复利提款推演与状态机驾驶舱 v2.1</title>
   <style>
     :root {
       --bg-base: #090d16;
@@ -73,8 +73,8 @@
       --accent-main-bg: rgba(22, 91, 51, 0.10);
       --accent-blue: #4b6584;
       --accent-blue-bg: rgba(75, 101, 132, 0.11);
-      --accent-amber: #ea7c00;
-      --accent-amber-bg: rgba(234, 124, 0, 0.12);
+      --accent-amber: #a83c2f;
+      --accent-amber-bg: rgba(168, 60, 47, 0.11);
       --accent-purple: #9a7b2c;
       --accent-purple-bg: rgba(154, 123, 44, 0.11);
       /* 状态机浅色主题专用红色系（彻底替换橙色） */
@@ -83,8 +83,8 @@
       --fsm-red-bg: rgba(220, 38, 38, 0.09);
       --fsm-red-border: rgba(220, 38, 38, 0.42);
       --fsm-warn-bg: rgba(220, 38, 38, 0.08);
-      --year-color: #ea7c00;
-      --scrubber-thumb: #ea7c00;
+      --year-color: #a83c2f;
+      --scrubber-thumb: #a83c2f;
       --brand-grad: linear-gradient(135deg, #165b33, #9a7b2c);
       --range-track: #d5dde6;
       --nav-active-bg: #ffffff;
@@ -367,6 +367,25 @@
       font-weight: 700;
     }
 
+    .pill-btn.pill-purple.active {
+      background: var(--accent-purple-bg);
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
+      font-weight: 700;
+    }
+
+    .quick-pills-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: -4px 0 10px;
+    }
+
+    .quick-pills-row .pill-btn {
+      padding: 3px 9px;
+      font-size: 11px;
+    }
+
     /* Main Grid */
     .cockpit-grid {
       display: grid;
@@ -416,6 +435,7 @@
     }
 
     .ctrl-box.c-main { border-left: 3px solid var(--accent-main); }
+    .ctrl-box.c-purple { border-left: 3px solid var(--accent-purple); }
     .ctrl-box.c-amber { border-left: 3px solid var(--accent-amber); }
     .ctrl-box.c-blue { border-left: 3px solid var(--accent-blue); }
 
@@ -497,6 +517,7 @@
     }
 
     input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    .c-purple input[type="range"]::-webkit-slider-thumb { border-color: var(--accent-purple); }
     .c-amber input[type="range"]::-webkit-slider-thumb { border-color: var(--accent-amber); }
     .c-blue input[type="range"]::-webkit-slider-thumb { border-color: var(--accent-blue); }
 
@@ -674,7 +695,7 @@
 
     .bar-inspect-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 9px;
       margin-top: 9px;
     }
@@ -1213,9 +1234,9 @@
         <div>
           <div class="brand-title">
             <h1>纳指科技 159509 · 推演与状态机</h1>
-            <span class="badge-plan">v2.0 · 7:3 股现比</span>
+            <span class="badge-plan">v2.1 · 7:3 股现比</span>
           </div>
-          <div class="brand-sub">10万/30% 复利提款推演 · 8 档拦截网 &amp; 最低价推导 · 7:3 再平衡</div>
+          <div class="brand-sub">10万/30% 复利与月定投推演 · 8 档拦截网 &amp; 最低价推导 · 7:3 再平衡</div>
         </div>
       </div>
 
@@ -1240,22 +1261,22 @@
   <main class="container">
 
     <!-- =========================================================================
-         PAGE 1: 159509 复利与利润提取推演
+         PAGE 1: 159509 复利与利润提取推演（含额外月定投）
          ========================================================================= -->
     <section id="tab-sim" class="tab-section active">
 
       <div class="preset-bar">
         <div class="preset-group">
           <span class="preset-label">初始本金：</span>
-          <button type="button" class="pill-btn" id="cap-p-5" onclick="applyCapPreset(50000, this)">5 万</button>
-          <button type="button" class="pill-btn active" id="cap-p-10" onclick="applyCapPreset(100000, this)">10 万（默认）</button>
-          <button type="button" class="pill-btn" id="cap-p-20" onclick="applyCapPreset(200000, this)">20 万</button>
+          <button type="button" class="pill-btn" id="cap-p-5" onclick="applyCapPreset(50000)">5 万</button>
+          <button type="button" class="pill-btn active" id="cap-p-10" onclick="applyCapPreset(100000)">10 万（默认）</button>
+          <button type="button" class="pill-btn" id="cap-p-20" onclick="applyCapPreset(200000)">20 万</button>
         </div>
         <div class="preset-group">
           <span class="preset-label">年增长率：</span>
-          <button type="button" class="pill-btn" id="rate-p-20" onclick="applyRatePreset(20, this)">稳健 20%</button>
-          <button type="button" class="pill-btn active" id="rate-p-30" onclick="applyRatePreset(30, this)">基准 30%</button>
-          <button type="button" class="pill-btn" id="rate-p-35" onclick="applyRatePreset(35, this)">乐观 35%</button>
+          <button type="button" class="pill-btn" id="rate-p-20" onclick="applyRatePreset(20)">稳健 20%</button>
+          <button type="button" class="pill-btn active" id="rate-p-30" onclick="applyRatePreset(30)">基准 30%</button>
+          <button type="button" class="pill-btn" id="rate-p-35" onclick="applyRatePreset(35)">乐观 35%</button>
         </div>
       </div>
 
@@ -1278,7 +1299,7 @@
               <label>初始资金 (元 RMB)</label>
               <div class="num-input-wrap">
                 <span class="num-prefix">¥</span>
-                <input type="number" id="sim-init-num" class="num-input" value="100000" min="5000" max="5000000" step="5000" oninput="syncFromInput('sim-init')" />
+                <input type="number" id="sim-init-num" class="num-input" value="100000" min="0" max="5000000" step="5000" oninput="syncFromInput('sim-init')" />
               </div>
             </div>
             <input type="range" id="sim-init-range" min="10000" max="500000" step="5000" value="100000" oninput="syncFromRange('sim-init')" />
@@ -1299,9 +1320,44 @@
             <div class="slider-meta" id="sim-init-split-lbl">初始 7:3 配置：持仓 ¥70,000 ｜ 现金池 ¥30,000（1份 = ¥1,500）</div>
           </div>
 
+          <!-- NEW v2.1: 额外月定投设置 -->
+          <div class="ctrl-box c-purple">
+            <div class="ctrl-head">
+              <span style="color:var(--accent-purple);">2. 额外月定投选项</span>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);" id="sim-dca-badge">未开启</span>
+            </div>
+
+            <div class="input-row">
+              <label>每月额外定投 (元 RMB)</label>
+              <div class="num-input-wrap">
+                <span class="num-prefix">¥</span>
+                <input type="number" id="sim-dca-num" class="num-input" value="0" min="0" max="200000" step="500" oninput="syncFromInput('sim-dca')" />
+              </div>
+            </div>
+            <input type="range" id="sim-dca-range" min="0" max="30000" step="500" value="0" oninput="syncFromRange('sim-dca')" />
+
+            <div class="quick-pills-row">
+              <button type="button" class="pill-btn pill-purple active" id="dca-p-0" onclick="applyDcaPreset(0)">不定投</button>
+              <button type="button" class="pill-btn pill-purple" id="dca-p-2000" onclick="applyDcaPreset(2000)">¥2,000</button>
+              <button type="button" class="pill-btn pill-purple" id="dca-p-5000" onclick="applyDcaPreset(5000)">¥5,000</button>
+              <button type="button" class="pill-btn pill-purple" id="dca-p-10000" onclick="applyDcaPreset(10000)">¥10,000</button>
+            </div>
+
+            <div class="input-row">
+              <label>定投持续年限 (年)</label>
+              <div class="num-input-wrap" style="width:96px;">
+                <input type="number" id="sim-dcayears-num" class="num-input" value="5" min="0" max="20" step="1" oninput="syncFromInput('sim-dcayears')" />
+                <span class="num-suffix">年</span>
+              </div>
+            </div>
+            <input type="range" id="sim-dcayears-range" min="0" max="20" step="1" value="5" oninput="syncFromRange('sim-dcayears')" />
+
+            <div class="slider-meta" id="sim-dca-meta">当前未开启额外月定投（纯初始本金复利模式）；定投本金不计入利润提取基数。</div>
+          </div>
+
           <div class="ctrl-box c-amber">
             <div class="ctrl-head">
-              <span style="color:var(--accent-amber);">2. 盈利提取阀门</span>
+              <span style="color:var(--accent-amber);">3. 盈利提取阀门</span>
               <span class="mono" style="font-size:11px;color:var(--text-muted);">超门槛提取新增利润</span>
             </div>
 
@@ -1328,7 +1384,7 @@
 
           <div class="ctrl-box c-blue" style="margin-bottom:0;">
             <div class="ctrl-head">
-              <span style="color:var(--accent-blue);">3. 推演年限设置</span>
+              <span style="color:var(--accent-blue);">4. 推演年限设置</span>
               <span class="mono" style="font-size:11px;color:var(--text-muted);">10 年 ~ 20 年</span>
             </div>
 
@@ -1341,7 +1397,7 @@
             </div>
             <input type="range" id="sim-years-range" min="10" max="20" step="1" value="15" oninput="syncFromRange('sim-years')" />
 
-            <div class="slider-meta">起始基准年：2026 年，逐年核算年末留存、7:3 股现分布与累计提取现金流。</div>
+            <div class="slider-meta">起始基准年：2026 年，按月等效复利核算月定投、年末留存、7:3 股现分布与累计提取现金流。</div>
           </div>
         </aside>
 
@@ -1369,7 +1425,7 @@
                 <span class="mono" style="font-size:11px;color:var(--accent-main);" id="kpi-phase-tag">蓄水复利</span>
               </div>
               <div class="kpi-val mono" style="color:var(--accent-main);" id="kpi-bal-val">¥0</div>
-              <div class="kpi-sub" id="kpi-bal-sub">较初始本金 1.0x</div>
+              <div class="kpi-sub" id="kpi-bal-sub">较总本金 1.0x</div>
             </div>
 
             <div class="kpi-card k-blue">
@@ -1447,6 +1503,7 @@
                   <tr>
                     <th>年份</th>
                     <th>年初资产 (元)</th>
+                    <th>当年定投 (元)</th>
                     <th>新增利润 (元)</th>
                     <th>提取状态</th>
                     <th>当年提取 (元)</th>
@@ -1650,14 +1707,15 @@
   </main>
 
   <footer>
-    🌱 纳指科技 159509 · 独立推演与状态机离线驾驶舱 v2.0 · 7:3 自然生长策略 · 2026年11月30日
+    🌱 纳指科技 159509 · 独立推演与状态机离线驾驶舱 v2.1 · 7:3 自然生长策略 · 2026年12月6日
   </footer>
 
   <div id="toast" class="toast">已保存当前参数</div>
 
   <script>
     const START_YEAR = 2026;
-    const STORAGE_KEY = 'etf159509_params_v2';
+    const STORAGE_KEY = 'etf159509_params_v2_1';
+    const LEGACY_STORAGE_KEY = 'etf159509_params_v2';
     const GRID_TIERS = [
       { id: 1, drop: -0.05, units: 1.5, deep: false },
       { id: 2, drop: -0.10, units: 1.5, deep: false },
@@ -1714,18 +1772,18 @@
         return {
           grid: 'rgba(75, 101, 132, 0.14)',
           axisText: '#4b6584',
-          axisActive: '#ea7c00',
+          axisActive: '#a83c2f',
           main: '#165b33',
           blue: '#4b6584',
-          amber: '#ea7c00',
+          amber: '#a83c2f',
           purple: '#9a7b2c',
-          cursorLine: 'rgba(234, 124, 0, 0.6)',
+          cursorLine: 'rgba(168, 60, 47, 0.55)',
           cursorFill: '#ffffff',
           cursorText: '#111111',
-          selBoxFill: 'rgba(234, 124, 0, 0.09)',
-          selBoxStroke: 'rgba(234, 124, 0, 0.55)',
-          threshStroke: 'rgba(234, 124, 0, 0.5)',
-          threshText: '#ea7c00'
+          selBoxFill: 'rgba(168, 60, 47, 0.08)',
+          selBoxStroke: 'rgba(168, 60, 47, 0.50)',
+          threshStroke: 'rgba(168, 60, 47, 0.50)',
+          threshText: '#a83c2f'
         };
       }
       return {
@@ -1747,15 +1805,19 @@
     }
 
     // =========================================================================
-    // PAGE 1: 159509 Compound & Profit Extraction Simulation
+    // PAGE 1: 159509 Compound, Monthly DCA & Profit Extraction Simulation
     // =========================================================================
     function getSimParams() {
+      const years = Math.min(20, Math.max(10, parseInt(document.getElementById('sim-years-num').value) || 15));
+      const rawDcaYears = Math.min(20, Math.max(0, parseInt(document.getElementById('sim-dcayears-num').value) || 0));
       return {
-        initCap:  Math.max(0, parseFloat(document.getElementById('sim-init-num').value) || 0),
-        rate:     Math.max(0, parseFloat(document.getElementById('sim-rate-num').value) || 0) / 100,
-        thresh:   Math.max(0, parseFloat(document.getElementById('sim-thresh-num').value) || 0) * 10000,
-        extRate:  Math.min(100, Math.max(0, parseFloat(document.getElementById('sim-extrate-num').value) || 0)) / 100,
-        years:    Math.min(20, Math.max(10, parseInt(document.getElementById('sim-years-num').value) || 15))
+        initCap:    Math.max(0, parseFloat(document.getElementById('sim-init-num').value) || 0),
+        rate:       Math.max(0, parseFloat(document.getElementById('sim-rate-num').value) || 0) / 100,
+        monthlyDca: Math.max(0, parseFloat(document.getElementById('sim-dca-num').value) || 0),
+        dcaYears:   rawDcaYears,
+        thresh:     Math.max(0, parseFloat(document.getElementById('sim-thresh-num').value) || 0) * 10000,
+        extRate:    Math.min(100, Math.max(0, parseFloat(document.getElementById('sim-extrate-num').value) || 0)) / 100,
+        years:      years
       };
     }
 
@@ -1778,24 +1840,40 @@
     function updatePresetHighlights() {
       const cap = parseFloat(document.getElementById('sim-init-num').value);
       const rate = parseFloat(document.getElementById('sim-rate-num').value);
+      const dca = parseFloat(document.getElementById('sim-dca-num').value);
       document.getElementById('cap-p-5').classList.toggle('active', cap === 50000);
       document.getElementById('cap-p-10').classList.toggle('active', cap === 100000);
       document.getElementById('cap-p-20').classList.toggle('active', cap === 200000);
       document.getElementById('rate-p-20').classList.toggle('active', rate === 20);
       document.getElementById('rate-p-30').classList.toggle('active', rate === 30);
       document.getElementById('rate-p-35').classList.toggle('active', rate === 35);
+      document.getElementById('dca-p-0').classList.toggle('active', dca === 0);
+      document.getElementById('dca-p-2000').classList.toggle('active', dca === 2000);
+      document.getElementById('dca-p-5000').classList.toggle('active', dca === 5000);
+      document.getElementById('dca-p-10000').classList.toggle('active', dca === 10000);
     }
 
-    function applyCapPreset(val, btn) {
+    function applyCapPreset(val) {
       document.getElementById('sim-init-num').value = val;
       document.getElementById('sim-init-range').value = val;
       updatePresetHighlights();
       runSimulation();
     }
 
-    function applyRatePreset(val, btn) {
+    function applyRatePreset(val) {
       document.getElementById('sim-rate-num').value = val;
       document.getElementById('sim-rate-range').value = val;
+      updatePresetHighlights();
+      runSimulation();
+    }
+
+    function applyDcaPreset(val) {
+      document.getElementById('sim-dca-num').value = val;
+      document.getElementById('sim-dca-range').value = val;
+      if (val > 0 && (parseInt(document.getElementById('sim-dcayears-num').value) || 0) === 0) {
+        document.getElementById('sim-dcayears-num').value = 5;
+        document.getElementById('sim-dcayears-range').value = 5;
+      }
       updatePresetHighlights();
       runSimulation();
     }
@@ -1803,33 +1881,67 @@
     function resetSimDefaults() {
       applyCapPreset(100000);
       applyRatePreset(30);
+      document.getElementById('sim-dca-num').value = 0;
+      document.getElementById('sim-dca-range').value = 0;
+      document.getElementById('sim-dcayears-num').value = 5;
+      document.getElementById('sim-dcayears-range').value = 5;
       document.getElementById('sim-thresh-num').value = 20;
       document.getElementById('sim-thresh-range').value = 20;
       document.getElementById('sim-extrate-num').value = 30;
       document.getElementById('sim-extrate-range').value = 30;
       document.getElementById('sim-years-num').value = 15;
       document.getElementById('sim-years-range').value = 15;
+      updatePresetHighlights();
       runSimulation();
-      showToast('已恢复 159509 推演默认参数（10万 / 30%）');
+      showToast('已恢复 159509 推演默认参数（10万 / 30% / 不定投）');
     }
 
     function runSimulation() {
       const p = getSimParams();
       const fmtYuan = v => '¥' + Math.round(v).toLocaleString('en-US');
 
+      // 同步定投年限滑块上限为当前推演总年限
+      const dcaRange = document.getElementById('sim-dcayears-range');
+      if (dcaRange) {
+        dcaRange.max = p.years;
+        dcaRange.value = Math.min(p.years, p.dcaYears);
+      }
+      const effDcaYears = Math.min(p.dcaYears, p.years);
+
       document.getElementById('sim-init-split-lbl').innerText =
         `初始 7:3 配置：持仓 ${fmtYuan(p.initCap * 0.7)} ｜ 现金池 ${fmtYuan(p.initCap * 0.3)}（1份 = ${fmtYuan(p.initCap * 0.3 / 20)}）`;
+
+      const dcaBadge = document.getElementById('sim-dca-badge');
+      const dcaMeta = document.getElementById('sim-dca-meta');
+      if (p.monthlyDca > 0 && effDcaYears > 0) {
+        const annualDca = p.monthlyDca * 12;
+        const totalDca = annualDca * effDcaYears;
+        dcaBadge.innerText = `¥${Math.round(p.monthlyDca).toLocaleString('en-US')}/月 × ${effDcaYears}年`;
+        dcaBadge.style.color = 'var(--accent-purple)';
+        const capNote = p.dcaYears > p.years ? `（已按推演年限 ${p.years} 年截断）` : '';
+        dcaMeta.innerText =
+          `前 ${effDcaYears} 年每月定投 ${fmtYuan(p.monthlyDca)}（年投入 ${fmtYuan(annualDca)}），累计追加本金 ${fmtYuan(totalDca)}${capNote}；定投本金仅参与复利，不作为利润提取基数。`;
+      } else {
+        dcaBadge.innerText = '未开启';
+        dcaBadge.style.color = 'var(--text-muted)';
+        dcaMeta.innerText = '当前未开启额外月定投（纯初始本金复利模式）；定投本金不计入利润提取基数。';
+      }
+
       document.getElementById('sim-rule-meta').innerText =
         `资产 ≤ ${(p.thresh/10000).toFixed(1).replace(/\.0$/, '')} 万时 0% 提取全额复利；超过后每年提取 ${Math.round(p.extRate*100)}% 新增利润，剩余按 7:3 留存复利。`;
 
       const rows = [];
       let bal = p.initCap;
       let cumExt = 0;
+      let cumPrincipal = p.initCap;
+      const monthlyRate = Math.pow(1 + p.rate, 1 / 12) - 1;
 
       rows.push({
         year: 0,
         calYear: START_YEAR,
         startBal: bal,
+        yearContrib: 0,
+        cumPrincipal: cumPrincipal,
         profit: 0,
         ext: 0,
         endBal: bal,
@@ -1842,18 +1954,29 @@
 
       for (let y = 1; y <= p.years; y++) {
         const startBal = bal;
-        const preBal = startBal * (1 + p.rate);
-        const profit = Math.max(0, preBal - startBal);
+        let preBal = startBal;
+        let yearContrib = 0;
+
+        if (p.monthlyDca > 0 && y <= effDcaYears) {
+          for (let m = 0; m < 12; m++) {
+            preBal = (preBal + p.monthlyDca) * (1 + monthlyRate);
+            yearContrib += p.monthlyDca;
+          }
+        } else {
+          preBal = startBal * (1 + p.rate);
+        }
+
+        cumPrincipal += yearContrib;
+        const profit = Math.max(0, preBal - startBal - yearContrib);
         let ext = 0;
         let phase = '蓄水复利 (0%)';
 
-        if (preBal > p.thresh && p.extRate > 0) {
+        if (preBal > p.thresh && p.extRate > 0 && profit > 0) {
+          const taxableProfit = Math.min(profit, preBal - p.thresh);
+          ext = Math.max(0, taxableProfit * p.extRate);
           if (startBal >= p.thresh) {
-            ext = profit * p.extRate;
             phase = `提款期 (${Math.round(p.extRate * 100)}%)`;
           } else {
-            const excess = Math.max(0, preBal - p.thresh);
-            ext = excess * p.extRate;
             phase = `首破门槛 (${Math.round(p.extRate * 100)}%)`;
           }
         }
@@ -1866,6 +1989,8 @@
           year: y,
           calYear: START_YEAR + y,
           startBal,
+          yearContrib,
+          cumPrincipal,
           profit,
           ext,
           endBal,
@@ -1914,7 +2039,7 @@
         const max = parseFloat(sc.max) || 15;
         const val = parseFloat(sc.value) || 0;
         const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
-        sc.style.background = `linear-gradient(90deg, #ea7c00 0%, #ea7c00 ${pct.toFixed(1)}%, #d5dde6 ${pct.toFixed(1)}%, #d5dde6 100%)`;
+        sc.style.background = `linear-gradient(90deg, #a83c2f 0%, #a83c2f ${pct.toFixed(1)}%, #d5dde6 ${pct.toFixed(1)}%, #d5dde6 100%)`;
       } else {
         sc.style.background = 'linear-gradient(90deg, #0284c7, #10b981, #f59e0b)';
       }
@@ -1930,12 +2055,13 @@
       const fmtW = v => (v / 10000).toFixed(2) + ' 万';
 
       document.getElementById('scrubber-year-title').innerText = idx === 0 ? '初始起点 (第 0 年)' : `第 ${idx} 年末`;
-      document.getElementById('scrubber-calendar-tag').innerText = `${d.calYear} 年 · ${d.phase}`;
+      const dcaTag = d.yearContrib > 0 ? ` · 定投+${fmtW(d.yearContrib)}` : '';
+      document.getElementById('scrubber-calendar-tag').innerText = `${d.calYear} 年 · ${d.phase}${dcaTag}`;
 
       document.getElementById('kpi-phase-tag').innerText = d.phase;
       document.getElementById('kpi-bal-val').innerText = fmtW(d.endBal);
-      const balMult = p.initCap > 0 ? (d.endBal / p.initCap).toFixed(2) : '1.00';
-      document.getElementById('kpi-bal-sub').innerText = `${fmtY(d.endBal)} ｜ 留存倍数 ${balMult}x`;
+      const balMult = d.cumPrincipal > 0 ? (d.endBal / d.cumPrincipal).toFixed(2) : '1.00';
+      document.getElementById('kpi-bal-sub').innerText = `${fmtY(d.endBal)} ｜ 相对总本金 ${balMult}x`;
 
       document.getElementById('kpi-hold-val').innerText = fmtW(d.holdVal);
       document.getElementById('kpi-cash-sub').innerText = `现金池 ${fmtW(d.cashVal)} ｜ 1份 ${fmtY(d.cashVal / 20)}`;
@@ -1944,10 +2070,10 @@
       document.getElementById('kpi-ext-val').innerText = fmtY(d.ext);
       document.getElementById('kpi-ext-sub').innerText = `当年新增利润: ${fmtY(d.profit)}`;
 
-      const totMult = p.initCap > 0 ? (d.totalWealth / p.initCap).toFixed(2) : '1.00';
-      document.getElementById('kpi-tot-mult').innerText = totMult + 'x 本金';
+      const totMult = d.cumPrincipal > 0 ? (d.totalWealth / d.cumPrincipal).toFixed(2) : '1.00';
+      document.getElementById('kpi-tot-mult').innerText = totMult + 'x 总本金';
       document.getElementById('kpi-tot-val').innerText = fmtW(d.totalWealth);
-      document.getElementById('kpi-cum-sub').innerText = `累计已提取: ${fmtW(d.cumExt)} (${fmtY(d.cumExt)})`;
+      document.getElementById('kpi-cum-sub').innerText = `累计提取 ${fmtW(d.cumExt)} ｜ 总投入 ${fmtW(d.cumPrincipal)}`;
 
       document.querySelectorAll('#ledger-tbody tr').forEach((tr, i) => {
         tr.classList.toggle('selected-row', i === idx);
@@ -1975,6 +2101,7 @@
           <tr onclick="selectYearRow(${i})" style="cursor:pointer;">
             <td><strong>Y${r.year}</strong> <span style="color:var(--text-muted);font-size:11px;">(${r.calYear})</span></td>
             <td>${fmt(r.startBal)}</td>
+            <td style="color:var(--accent-purple);">${r.yearContrib > 0 ? '+' + fmt(r.yearContrib) : '-'}</td>
             <td style="color:var(--accent-main);">${r.profit > 0 ? '+' + fmt(r.profit) : '-'}</td>
             <td style="text-align:center;"><span class="tag-mini" style="${badgeStyle}">${r.phase}${isHit ? ' 🎯' : ''}</span></td>
             <td style="color:var(--accent-amber);font-weight:700;">${r.ext > 0 ? fmt(r.ext) : '-'}</td>
@@ -2130,8 +2257,9 @@
         <div class="bi-cell"><div class="bi-cell-lbl">年末留存总资产</div><div class="bi-cell-val mono" style="color:var(--text-strong);">${fmtY(d.endBal)}</div></div>
         <div class="bi-cell"><div class="bi-cell-lbl">70% 持仓市值</div><div class="bi-cell-val mono" style="color:var(--accent-main);">${fmtY(d.holdVal)}</div></div>
         <div class="bi-cell"><div class="bi-cell-lbl">30% 现金防守池</div><div class="bi-cell-val mono" style="color:var(--accent-blue);">${fmtY(d.cashVal)}</div></div>
+        <div class="bi-cell"><div class="bi-cell-lbl">当年定投 / 累计本金</div><div class="bi-cell-val mono" style="color:var(--accent-purple);">${fmtY(d.yearContrib)} / ${fmtY(d.cumPrincipal)}</div></div>
         <div class="bi-cell"><div class="bi-cell-lbl">当年提取利润</div><div class="bi-cell-val mono" style="color:var(--accent-amber);">${fmtY(d.ext)}</div></div>
-        <div class="bi-cell"><div class="bi-cell-lbl">累计已提取利润</div><div class="bi-cell-val mono" style="color:var(--accent-purple);">${fmtY(d.cumExt)}</div></div>
+        <div class="bi-cell"><div class="bi-cell-lbl">累计已提取利润</div><div class="bi-cell-val mono" style="color:var(--accent-amber);">${fmtY(d.cumExt)}</div></div>
       `;
     }
 
@@ -2424,6 +2552,8 @@
       const data = {
         simInit: document.getElementById('sim-init-num').value,
         simRate: document.getElementById('sim-rate-num').value,
+        simDca: document.getElementById('sim-dca-num').value,
+        simDcaYears: document.getElementById('sim-dcayears-num').value,
         simThresh: document.getElementById('sim-thresh-num').value,
         simExtRate: document.getElementById('sim-extrate-num').value,
         simYears: document.getElementById('sim-years-num').value,
@@ -2440,12 +2570,12 @@
         rebTarget: document.getElementById('reb-target-ratio').value
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      if (!silent) showToast('已保存全部推演、状态机与买入标记到本地');
+      if (!silent) showToast('已保存全部推演、月定投、状态机与买入标记到本地');
     }
 
     function loadLocal() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
         if (!raw) return;
         const d = JSON.parse(raw);
         const setPair = (p, v) => {
@@ -2457,6 +2587,8 @@
         };
         setPair('sim-init', d.simInit);
         setPair('sim-rate', d.simRate);
+        setPair('sim-dca', d.simDca);
+        setPair('sim-dcayears', d.simDcaYears);
         setPair('sim-thresh', d.simThresh);
         setPair('sim-extrate', d.simExtRate);
         setPair('sim-years', d.simYears);
@@ -2478,26 +2610,35 @@
 
     function exportCSV() {
       const p = getSimParams();
+      const effDcaYears = Math.min(p.dcaYears, p.years);
       const lines = [
-        ['纳指科技 159509 独立推演账单 v2.0', `初始资金: ${p.initCap}元`, `年增长率: ${(p.rate*100).toFixed(1)}%`, `提取门槛: ${(p.thresh/10000).toFixed(1)}万`, `提取比例: ${Math.round(p.extRate*100)}%`, `年限: ${p.years}年`].join(','),
+        [
+          '纳指科技 159509 独立推演账单 v2.1',
+          `初始资金: ${p.initCap}元`,
+          `月定投: ${p.monthlyDca}元×${effDcaYears}年`,
+          `年增长率: ${(p.rate*100).toFixed(1)}%`,
+          `提取门槛: ${(p.thresh/10000).toFixed(1)}万`,
+          `提取比例: ${Math.round(p.extRate*100)}%`,
+          `年限: ${p.years}年`
+        ].join(','),
         '',
-        ['年份', '公历年', '年初资产(元)', '新增利润(元)', '状态', '当年提取(元)', '年末留存(元)', '70%持仓(元)', '30%现金池(元)', '累计提取(元)', '去重总财富(元)'].join(',')
+        ['年份', '公历年', '年初资产(元)', '当年定投(元)', '累计本金(元)', '新增利润(元)', '状态', '当年提取(元)', '年末留存(元)', '70%持仓(元)', '30%现金池(元)', '累计提取(元)', '去重总财富(元)'].join(',')
       ];
       simResults.forEach(r => {
         lines.push([
-          `第${r.year}年`, r.calYear, r.startBal.toFixed(2), r.profit.toFixed(2), r.phase,
-          r.ext.toFixed(2), r.endBal.toFixed(2), r.holdVal.toFixed(2), r.cashVal.toFixed(2),
-          r.cumExt.toFixed(2), r.totalWealth.toFixed(2)
+          `第${r.year}年`, r.calYear, r.startBal.toFixed(2), r.yearContrib.toFixed(2), r.cumPrincipal.toFixed(2),
+          r.profit.toFixed(2), r.phase, r.ext.toFixed(2), r.endBal.toFixed(2),
+          r.holdVal.toFixed(2), r.cashVal.toFixed(2), r.cumExt.toFixed(2), r.totalWealth.toFixed(2)
         ].join(','));
       });
       const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `纳指科技159509_v2_${p.years}年推演账单.csv`;
+      a.download = `纳指科技159509_v2.1_${p.years}年推演账单.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('已导出 159509 推演账单 CSV');
+      showToast('已导出 159509 v2.1 推演账单 CSV');
     }
 
     function showToast(msg) {
